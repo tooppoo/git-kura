@@ -59,8 +59,8 @@ sboms:
     cmd: syft
 
 # Keyless cosign signature over checksums.txt, which in turn covers every platform archive.
-# The release-asset validate step requires checksums.txt.sigstore.json, so this block must
-# stay in sync with scripts/release/internal/step/releaseasset/handler.go.
+# The release asset validator requires checksums.txt.sigstore.json, so this block must
+# stay in sync with scripts/release/validate-assets.sh.
 # Snapshot builds pass --skip=sign because keyless signing needs an OIDC token.
 signs:
   - id: checksums

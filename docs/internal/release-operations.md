@@ -1,68 +1,18 @@
 # Release Operations
 
-This document describes the maintainer-facing release support workflow for git-kura release steps that are implemented outside the shipped `git kura` CLI. The release support entry point is `go run ./scripts/release ...`.
+This document describes the maintainer-facing release workflow, which is triggered by pushing a version tag (`v*`). Homebrew and Scoop updates run separately in their package-manager repositories.
 
-This document covers the implemented `tag` step, plus the `release-asset` validate-only step used by the release workflow to verify GoReleaser-generated local artifacts before GitHub Release creation. Homebrew tap and Scoop bucket updates are no longer git-kura release steps; they are handled by their package-manager repositories' own workflows (see the package-manager repository update sections below).
+## Release workflow
 
-## Command model
+Create the release tag from the intended, reviewed commit and push it without rewriting an existing tag. The tag workflow runs `just ci`, saves licenses, builds the release assets with GoReleaser (`release --skip=publish`), validates the complete 16-file asset set, and uploads only the validated paths via `softprops/action-gh-release`. It then queries the published release and verifies that every expected asset is uploaded and nonempty, with no unexpected assets.
 
-Every executable step follows the same sequence:
-
-```sh
-go run ./scripts/release plan --version v0.0.7 --step <step>
-go run ./scripts/release validate --version v0.0.7 --step <step>
-go run ./scripts/release exec --version v0.0.7 --step <step>
-```
-
-The same command form works from Unix shells and from Windows shells when Go is installed and the repository is the current working directory.
-
-The `plan` command writes the intended operation to `.git-kura/release/<version>/<step>/plan.json`. The `validate` command reads that plan, checks it, and writes `.git-kura/release/<version>/<step>/validate-result.json`. The `exec` command refuses to run unless the validate result exists, has `status: "success"`, and still matches the current plan.
-
-`.git-kura/release/` is a local operation artifact directory. It is not committed to git, and it may contain enough local state to explain which release plan was validated or executed. Do not put tokens, secrets, or credentials in plan files, validate results, previews, command output, or PR text.
-
-Each plan has a `planId` and a `payloadHash`. The validate result records both. If the plan is regenerated, edited, or replaced, `exec` detects the mismatch and fails until `validate` is run again for the current plan. `exec` also runs the step preflight immediately before making changes, so state that drifted after validation can still stop the operation.
-
-## Recommended order
-
-Run the maintainer-facing release operation in this order:
-
-1. `tag`
-
-The `tag` step creates and pushes the release tag. The release workflow attached to that tag runs GoReleaser with `release --clean --skip=publish`, validates the generated `dist` artifacts with the `release-asset` step, and only then creates the GitHub Release with `softprops/action-gh-release`. Homebrew tap and Scoop bucket updates run separately in their own repositories and are not part of this sequence.
-
-## Tag step
-
-The tag step creates an annotated git tag for the target version and pushes it to `origin`.
+For details of the required files, see [Release Assets](release-assets.md). To validate generated local files without publishing, run:
 
 ```sh
-go run ./scripts/release plan --version v0.0.7 --step tag
-go run ./scripts/release validate --version v0.0.7 --step tag
-go run ./scripts/release exec --version v0.0.7 --step tag
+bash scripts/release/validate-assets.sh validate v0.2.1
 ```
 
-Validation checks that the main repository worktree is clean, the current branch is `main`, `HEAD`, local `main`, and remote `origin/main` point to the same commit, and the target tag does not already exist locally or remotely.
-
-If tag execution fails while pushing, do not blindly rerun `exec`. First inspect whether the local tag, the remote tag, or both exist:
-
-```sh
-git tag -l v0.0.7
-git ls-remote origin refs/tags/v0.0.7
-```
-
-If the local tag exists but the remote tag does not, delete the local tag only after confirming it is safe, then rerun the full `plan -> validate -> exec` sequence. Never force-push a release tag as part of this recovery.
-
-## Release-Asset Validate Step
-
-`release-asset` is validate-only. It has no external side effects and `exec` is intentionally not part of the workflow. In the release workflow, this step reads GoReleaser action `metadata` and `artifacts` output plus the generated files under `dist`.
-
-```sh
-go run ./scripts/release plan --version v0.0.7 --step release-asset
-go run ./scripts/release validate --version v0.0.7 --step release-asset
-```
-
-Validation checks the expected platform archives, `checksums.txt`, `checksums.txt.sigstore.json`, SBOM files, tools archive, tools sidecar manifest, `VERSION`, and the package-manager platform archives used by external consumers. It parses the GoReleaser `artifacts` output, promotes the expected tools files from `.tools-dist` and repository-root `VERSION` when `--skip=publish` leaves `release.extra_files` out of `artifacts.json`, applies the upload allowlist, validates the selected local files, and writes the same newline-delimited file list to the GitHub Actions `files` step output for `softprops/action-gh-release`.
-
-When running this step outside GitHub Actions, set `GIT_KURA_GORELEASER_METADATA` and `GIT_KURA_GORELEASER_ARTIFACTS` to the corresponding GoReleaser action JSON outputs, or leave them unset and provide `dist/metadata.json` and `dist/artifacts.json`. `GIT_KURA_DIST_DIR` may be set when the GoReleaser dist directory is not `dist`; `GIT_KURA_TOOLS_DIST_DIR` may be set when the tools before-hook output directory is not `.tools-dist`.
+The regression tests can be run with `bash scripts/test/test-release-assets.sh` and also run in PR CI. The validator requires Bash, jq and sha256sum (available on the Ubuntu runner).
 
 ## Scoop bucket update
 
@@ -82,13 +32,4 @@ After the release workflow has published the GitHub Release assets, run the `hom
 
 ## Failure inspection
 
-To see how far a release operation got, inspect the local operation artifacts and the external systems touched by the step:
-
-```sh
-find .git-kura/release/v0.0.7 -maxdepth 3 -type f -print
-cat .git-kura/release/v0.0.7/tag/validate-result.json
-git tag -l v0.0.7
-git ls-remote origin refs/tags/v0.0.7
-```
-
-A successful validate result means only that the step was safe at validation time. If `exec` fails, inspect the step-specific external state before retrying. Retrying should normally start from a fresh `plan -> validate -> exec` sequence so the `planId`, `payloadHash`, and preflight checks describe the exact operation being executed.
+Inspect the Release workflow logs and the GitHub Release asset list. A successful GoReleaser step alone does not prove that the files were uploaded. If validation or post-publication verification fails, investigate the missing or invalid files before distributing the release to package managers. Do not force-push an existing release tag; recover against the original tagged commit or publish a corrected version.
