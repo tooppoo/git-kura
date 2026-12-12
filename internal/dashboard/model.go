@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 )
 
 // tickMsg triggers one periodic reload cycle.
@@ -117,7 +117,13 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.height = msg.Height
 		m.clampCursor()
 		return m, nil
-	case tea.KeyMsg:
+	case tea.PasteMsg:
+		if m.filtering {
+			m.filter += msg.Content
+			m.clampCursor()
+		}
+		return m, nil
+	case tea.KeyPressMsg:
 		if m.filtering {
 			return m.updateFiltering(msg)
 		}
@@ -148,7 +154,7 @@ func (m Model) applyLoaded(msg loadedMsg) Model {
 	return m
 }
 
-func (m Model) updateNavigation(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m Model) updateNavigation(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
 	case "q", "ctrl+c":
 		return m, tea.Quit
@@ -182,7 +188,7 @@ func (m Model) updateNavigation(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m Model) updateFiltering(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m Model) updateFiltering(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
 	case "ctrl+c":
 		return m, tea.Quit
@@ -203,8 +209,8 @@ func (m Model) updateFiltering(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.clampCursor()
 		return m, nil
 	}
-	if msg.Type == tea.KeyRunes {
-		m.filter += string(msg.Runes)
+	if msg.Text != "" {
+		m.filter += msg.Text
 		m.clampCursor()
 	}
 	return m, nil
@@ -379,8 +385,14 @@ func (m *Model) expandSelected() {
 	delete(m.filterCollapsed, r.key)
 }
 
-// View renders the whole screen as a string. It never touches the terminal.
-func (m Model) View() string {
+// View describes the dashboard screen. It never touches the terminal.
+func (m Model) View() tea.View {
+	view := tea.NewView(m.render())
+	view.AltScreen = true
+	return view
+}
+
+func (m Model) render() string {
 	var b strings.Builder
 	b.WriteString("git-kura dashboard\n")
 

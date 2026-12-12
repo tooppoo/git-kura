@@ -1,6 +1,6 @@
 # Use bubbletea as the TUI runtime dependency for the dashboard
 
-- Status: Accepted
+- Status: Superseded by [20261212T074314Z_use-bubble-tea-v2-for-dashboard.md](20261212T074314Z_use-bubble-tea-v2-for-dashboard.md)
 - Created: 2026-07-30T11:26:12Z
 
 ## Context
