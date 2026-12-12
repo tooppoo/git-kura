@@ -27,7 +27,9 @@ func TestRunQuitsOnQ(t *testing.T) {
 		t.Fatalf("Run did not quit on q")
 	}
 
-	if !strings.Contains(out.String(), "git-kura dashboard") {
-		t.Fatalf("output missing dashboard header:\n%q", out.String())
+	// Without terminal dimensions, Bubble Tea v2 can exit before painting a frame.
+	output := out.String()
+	if !strings.Contains(output, "\x1b[?1049h") || !strings.Contains(output, "\x1b[?1049l") {
+		t.Fatalf("output missing alternate screen enter or leave sequence:\n%q", output)
 	}
 }

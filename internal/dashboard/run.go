@@ -4,7 +4,7 @@ import (
 	"io"
 	"time"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 )
 
 // DefaultInterval is the periodic reload cadence of the dashboard.
@@ -16,7 +16,7 @@ const DefaultInterval = 2 * time.Second
 // Ctrl-C and rendering errors.
 func Run(loader func() (Snapshot, error), interval time.Duration, in io.Reader, out io.Writer) error {
 	model := NewModel(loader, time.Now, interval)
-	program := tea.NewProgram(model, tea.WithInput(in), tea.WithOutput(out), tea.WithAltScreen())
+	program := tea.NewProgram(model, tea.WithInput(in), tea.WithOutput(out))
 	_, err := program.Run()
 	return err
 }
