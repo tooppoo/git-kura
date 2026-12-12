@@ -24,7 +24,10 @@ printf 'not for release\n' > dist/metadata.json
 
 files=$(bash "$validator" validate "$tag")
 [[ $(printf '%s\n' "$files" | wc -l) -eq 16 ]]
-! grep -q metadata.json <<< "$files"
+if grep -q metadata.json <<< "$files"; then
+    echo "Unexpected local metadata in upload list" >&2
+    exit 1
+fi
 assets=$(printf '%s\n' "$files" | jq -Rn '[inputs | split("/") | last | {name: ., size: 1, state: "uploaded"}] | {assets: .}')
 bash "$validator" verify "$tag" <<< "$assets"
 
