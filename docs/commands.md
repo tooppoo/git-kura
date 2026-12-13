@@ -120,9 +120,11 @@ git kura close 51
 
 Kura should refuse to remove a worktree when doing so would discard uncommitted changes unless explicitly instructed.
 
-`close` takes the seal store lock (`paths.lock`) at the start, before any cleanup, so that releasing the key's seals is atomic with removing its worktree, branch, and metadata. If the lock cannot be acquired within the retry timeout, `close` fails with `seal-lock-timeout` (exit code 5) and changes nothing.
+`close` takes the seal store lock (`paths.lock`) at the start and holds it throughout cleanup. If the lock cannot be acquired within the retry timeout, `close` fails with `seal-lock-timeout` (exit code 5) and changes nothing.
 
 After taking the lock, `close` reads and validates `paths.json` before any destructive cleanup. An absent `paths.json` is treated as an empty seal store and cleanup continues. If `paths.json` cannot be read or does not conform to the seal store schema, `close` does not start cleanup and leaves the worktree, branch, `paths.json`, and metadata unchanged. Only the seals whose `entry.key` equals the closed key are removed; claims held by other keys are left untouched.
+
+Cleanup removes the worktree, deletes the branch, releases seals, then removes metadata. A failure stops at the affected step and preserves any earlier effects. If Git refuses to remove a dirty worktree, its files, branch, seals, and metadata remain. If Git refuses to delete an unmerged branch after removing a clean worktree, the branch and its commits remain available, along with the key's seals and metadata. Structured errors include the failed phase and the partial result.
 
 ## `git kura ls [--json] [--toon]`
 

@@ -150,6 +150,18 @@ Available component IDs are:
 Tool components are installed from the tools release archive that matches the running binary's release version. The archive checksum is verified before extraction. Existing user-modified or unmanaged files are not overwritten.
 
 
+## Development setup
+
+Install Git, jq, and [mise](https://mise.jdx.dev/installing-mise.html) on Linux or macOS. From the repository root, install the project's development tools and build git-kura.
+
+```sh
+mise trust
+mise install
+mise exec -- just build
+```
+
+The Dev Container installs the development tools with mise when it is created. See the [development guide](docs/development.md) for test commands.
+
 ## Documentation
 
 * [Installation](docs/installation.md)

@@ -1,4 +1,5 @@
 [tools]
+"github:tooppoo/reportage" = "0.0.9"
 gh = "2.107.0"
 golangci-lint = "2.15.0"
 just = "1.59.0"

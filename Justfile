@@ -49,10 +49,30 @@ tidy:
 build:
     go build -o ./bin/git-kura ./cmd/git-kura
 
-# バイナリをビルドしてからエンドツーエンドのウォークスルースクリプトを実行する。主要フローの結合確認に使う
+# バイナリをビルドしてから reportage で主要フローの E2E シナリオを実行する
 walkthrough: build
     #!/bin/sh
-    PATH="{{justfile_directory()}}/bin:$PATH" sh scripts/test/test-walkthrough.sh
+    set -eu
+
+    export PATH="{{justfile_directory()}}/bin:$PATH"
+    # Each case initializes its own repository, even if just was invoked from a Git hook.
+    git_env_vars=$(git rev-parse --local-env-vars)
+    unset $git_env_vars
+    export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+
+    status=0
+    result=$(reportage --format=json) || status=$?
+    if [ -n "$result" ]; then
+        printf '%s\n' "$result" | jq '{status, artifactRoot, summary, diagnostics, failedCases: [.tests[] | select(.status != "passed") | .name]}'
+    fi
+    if [ "$status" -ne 0 ]; then
+        exit "$status"
+    fi
+    # In reportage 0.0.9 an empty module can return success.
+    if ! printf '%s\n' "$result" | jq -e '.status == "passed" and .summary.passed > 0 and .summary.actions > 0 and .summary.assertions > 0' >/dev/null; then
+        echo "Walkthrough did not execute any cases with actions and assertions successfully." >&2
+        exit 1
+    fi
 
 # 依存パッケージのライセンスが許可リスト内に収まっているか確認する。新しい依存を追加したときに実行する
 license-check:

@@ -26,25 +26,29 @@ just check
 
 ## Walkthrough test
 
-The walkthrough test is a POSIX `sh` script at [`scripts/test/test-walkthrough.sh`](../scripts/test/test-walkthrough.sh) that drives the real `git kura` command through representative end-to-end scenarios against a throwaway git repository created in a temporary directory.
-It favours coverage of the common path over exhaustive variation, and it is independent of the Go unit and integration tests.
-In CI it runs as a separate `walkthrough` job after `just build`.
+`just walkthrough` builds `./bin/git-kura`, puts it first on `PATH`, and runs the [reportage cases](../scripts/test/walkthrough/walkthrough.repor). Each case initializes its own temporary Git repository with synthetic fixtures. The suite runs alongside the Go tests.
 
-The script covers opening multiple worktrees, claiming and unclaiming seals across worktrees (including the conflict cases), `seal ls`, `seal test`, `seal doctor` on a healthy and a corrupted store, and the `close` happy path (including that `close` releases the closed worktree's seals).
-Commands that should succeed are asserted to exit 0, and commands that should fail are asserted to exit non-zero; conflict cases also assert that the stable reason token appears on stderr.
-
-Run it with:
+On Linux or macOS, install Git, jq, and [mise](https://mise.jdx.dev/installing-mise.html), then run these commands from the repository root. The Dev Container supplies Git, jq, and the mise-managed tools.
 
 ```sh
-just walkthrough
+mise trust
+mise install
+mise exec -- just walkthrough
 ```
 
-`just walkthrough` builds the binary, prepends `./bin` to `PATH`, and runs the script so every command is invoked in the `git kura ...` form.
-To run the script directly, make sure `git kura` resolves to the build you want to test, then:
+The same command works as `just walkthrough` when the tools are already on `PATH`. [`mise.toml`](../mise.toml) pins reportage to 0.0.9, which uses a POSIX shell for case actions and has no native Windows runner. Windows developers can use the Dev Container or WSL.
 
-```sh
-PATH="$PWD/bin:$PATH" sh scripts/test/test-walkthrough.sh
-```
+Reportage writes `result.json` and the referenced action and assertion evidence under `.reportage/runs/<run-id>/`. The recipe prints the artifact path and the case counts. Reportage 0.0.9 can exit successfully after finding zero cases, so the recipe checks the structured summary and fails if no cases with actions and assertions ran. The CI walkthrough job retains the run artifacts for seven days, including on assertion failure. The cases use synthetic files and Git identities, and CI uploads only the runner artifacts.
 
-The script creates and cleans up its own temporary git repository on exit, whether it passes or fails, and never modifies your development repository or user environment.
-Windows is out of scope; the script targets Unix-like systems and avoids bash-specific syntax.
+### Coverage of the former shell walkthrough
+
+| Former shell step | Reportage case and assertions |
+| --- | --- |
+| 1–2. Version on `PATH` and repository setup | **The freshly built CLI is available through Git** checks `git kura --version` exits 0. The per-case setup commits the same five fixture files into each isolated repository. |
+| 3. Open alpha and beta | **Multiple worktrees and seal ownership** checks both opens and path lookups, then independently verifies Git registration and refs, checked-out file content, and metadata JSON. |
+| 4–5. Claim paths, report a conflict, and list claims | **Multiple worktrees and seal ownership** checks both successful claims, exit 6 and both conflict messages for beta's attempted claim, and all three original key/path rows. |
+| 6–7. Test paths, then unclaim and reassign | **Multiple worktrees and seal ownership** checks the conflict exit and stdout token, success for an owned and an unclaimed file, alpha's unclaim, beta's new claim, and the remaining conflict on file2. It also verifies the resulting ownership directly in the store. |
+| 8. Diagnose a healthy and a malformed seal store | **Seal doctor accepts a healthy store and rejects malformed JSON** checks exit 0, a nonzero exit with `seal-doctor-error`, and restoration of the healthy store. |
+| 9. Open gamma, close it, and release its seal | **Close releases only the target key and permits a same-key reopen** checks gamma's open, lookup, claim, and pre-close state, then verifies successful close, removal of its directory, metadata, Git registration and ref, and release of its seal in both the CLI listing and the store. It also verifies that alpha, beta, and unrelated refs survive and that gamma can reopen without reviving its old seal. |
+
+The additional cases verify [dry-run purity](commands.md#git-kura-open-key) and [two close failure stages](commands.md#git-kura-close-key). They compare independent observations before and after each operation, including preservation of uncommitted edits and of the original commit when branch removal fails after worktree removal.
