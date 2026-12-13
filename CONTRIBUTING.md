@@ -69,6 +69,20 @@ git-kura should remain intentionally small. It is not intended to become:
 
 Issues that would substantially expand git-kura beyond this scope may be closed as not planned.
 
+## Development setup
+
+Reopen the repository in its Dev Container to install the development tools with mise. Rebuild the container after changing its configuration.
+
+To work outside the container, install [mise](https://mise.jdx.dev/installing-mise.html) and run the following commands from the repository root.
+
+```sh
+mise trust
+mise install
+mise exec -- just check
+```
+
+mise reads the Go version from `go.mod` and the GoReleaser version from `.tool-versions`. GitHub CLI, just, and golangci-lint are pinned in `mise.toml`.
+
 ## Documentation
 
 Documentation updates are normally handled by the owner as part of the accepted change.

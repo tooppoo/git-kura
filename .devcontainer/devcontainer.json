@@ -1,17 +1,16 @@
 {
   "name": "git-kura",
-  "image": "mcr.microsoft.com/devcontainers/go:1.26-trixie",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "workspaceFolder": "/workspaces/git-kura",
   "remoteUser": "vscode",
   "runArgs": [
     "--init"
   ],
-  "postCreateCommand": "sh scripts/setup-dev.sh",
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/go:1": {
-      "version": "1.27.5"
-    }
+  "postCreateCommand": "mise trust mise.toml && mise install && sh scripts/setup-dev.sh",
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
   },
   "customizations": {
     "vscode": {
