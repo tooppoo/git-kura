@@ -25,6 +25,9 @@ jobs:
 
       - run: just ci
 
+      - name: Test release asset validation
+        run: bash scripts/test/test-release-assets.sh
+
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
           files: ./coverage.out

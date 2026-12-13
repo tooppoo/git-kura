@@ -44,6 +44,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Validate release assets
+        id: validate-release-assets
+        shell: bash
+        run: |
+          files=$(bash scripts/release/validate-assets.sh validate "$GITHUB_REF_NAME")
+          test -n "$files"
+          {
+            echo "files<<EOF"
+            printf '%s\n' "$files"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
@@ -52,3 +64,11 @@ jobs:
           files: ${{ steps.validate-release-assets.outputs.files }}
           fail_on_unmatched_files: true
           overwrite_files: false
+
+      - name: Verify published release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${GITHUB_REF_NAME}" |
+            bash scripts/release/validate-assets.sh verify "$GITHUB_REF_NAME"
