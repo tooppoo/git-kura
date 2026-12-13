@@ -1,0 +1,322 @@
+before_each {
+  $ git init -q -b main --template= && git config user.email walkthrough@example.com && git config user.name 'git-kura walkthrough'
+  assert { exit 0 }
+
+  $ for file in file1.txt file2.txt file3.txt file4.txt file5.txt; do printf 'content of %s\n' "$file" >"$file" || exit; done
+  assert { exit 0 }
+
+  $ git add . && git commit -qm 'initial commit'
+  assert { exit 0 }
+}
+
+case "The freshly built CLI is available through Git" {
+  $ git kura --version
+  assert { exit 0 }
+}
+
+case "Multiple worktrees and seal ownership" {
+  $ git kura open alpha
+  assert { exit 0 }
+
+  $ git kura open beta
+  assert { exit 0 }
+
+  $ git kura get alpha
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/alpha"
+  }
+
+  $ git kura get beta
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/beta"
+  }
+
+  $ git worktree list --porcelain
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/alpha\n"
+    stdout contains "branch refs/heads/alpha\n"
+    stdout contains "/.git/kura/worktrees/beta\n"
+    stdout contains "branch refs/heads/beta\n"
+    file <".git/kura/worktrees/alpha/file1.txt"> text_equals "content of file1.txt\n"
+    file <".git/kura/worktrees/beta/file3.txt"> text_equals "content of file3.txt\n"
+  }
+
+  $ git show-ref --heads
+  assert {
+    exit 0
+    stdout contains " refs/heads/alpha\n"
+    stdout contains " refs/heads/beta\n"
+  }
+
+  $ git -C .git/kura/worktrees/alpha symbolic-ref HEAD && git -C .git/kura/worktrees/beta symbolic-ref HEAD
+  assert {
+    exit 0
+    stdout text_equals "refs/heads/alpha\nrefs/heads/beta\n"
+  }
+
+  $ root=$(pwd -P) && for key in alpha beta; do \
+      jq -e --arg root "$root" --arg path "$root/.git/kura/worktrees/$key" \
+        'select(.repositoryRoot == $root and .baseBranch == "main" and .worktreePath == $path)' \
+        ".git/kura/meta/worktrees/$key.json" || exit; done
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/alpha kura seal claim file1.txt file2.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/beta kura seal claim file1.txt
+  assert {
+    exit 6
+    stderr contains "seal-conflict"
+    stderr contains "already claimed"
+  }
+
+  $ git -C .git/kura/worktrees/beta kura seal claim file3.txt
+  assert { exit 0 }
+
+  $ git kura seal ls > .git/seal-list.txt
+  assert { exit 0 }
+
+  $ grep -Ex 'alpha[[:space:]]+file1[.]txt' .git/seal-list.txt && \
+    grep -Ex 'alpha[[:space:]]+file2[.]txt' .git/seal-list.txt && \
+    grep -Ex 'beta[[:space:]]+file3[.]txt' .git/seal-list.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/beta kura seal test file1.txt
+  assert {
+    exit 6
+    stdout contains "seal-conflict"
+  }
+
+  $ git -C .git/kura/worktrees/beta kura seal test file3.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/beta kura seal test file4.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/alpha kura seal unclaim file1.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/beta kura seal claim file1.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/beta kura seal claim file2.txt
+  assert {
+    exit 6
+    stderr contains "seal-conflict"
+  }
+
+  $ jq -e 'select(.paths == {"file1.txt":{"key":"beta"},"file2.txt":{"key":"alpha"},"file3.txt":{"key":"beta"}})' .git/kura/seals/paths.json
+  assert { exit 0 }
+}
+
+case "Seal doctor accepts a healthy store and rejects malformed JSON" {
+  $ git kura open alpha && git -C .git/kura/worktrees/alpha kura seal claim file1.txt
+  assert { exit 0 }
+
+  $ git kura seal doctor
+  assert { exit 0 }
+
+  $ cp .git/kura/seals/paths.json .git/healthy-seals.json && printf 'this is not valid json\n' > .git/kura/seals/paths.json
+  assert { exit 0 }
+
+  $ git kura seal doctor
+  assert {
+    not { exit 0 }
+    stderr contains "seal-doctor-error"
+  }
+
+  $ mv .git/healthy-seals.json .git/kura/seals/paths.json && git kura seal doctor
+  assert { exit 0 }
+}
+
+case "Open dry-run preserves refs, registration, files, metadata and seals" {
+  $ git kura open alpha && git -C .git/kura/worktrees/alpha kura seal claim file1.txt
+  assert { exit 0 }
+
+  $ git worktree list --porcelain > .git/before-worktrees && git show-ref --heads > .git/before-refs && \
+    git status --porcelain --untracked-files=all > .git/before-status && \
+    cp .git/kura/meta/worktrees/alpha.json .git/before-alpha.json && cp .git/kura/seals/paths.json .git/before-seals.json
+  assert { exit 0 }
+
+  $ git kura open preview --dry-run --json > .git/preview.json && cat .git/preview.json
+  assert {
+    exit 0
+    not { dir <".git/kura/worktrees/preview"> exists }
+    not { file <".git/kura/meta/worktrees/preview.json"> exists }
+  }
+
+  $ root=$(pwd -P) && jq -e --arg path "$root/.git/kura/worktrees/preview" \
+    'select(.ok and .data.branch == "preview" and .data.worktreePath == $path)' .git/preview.json
+  assert { exit 0 }
+
+  $ git worktree list --porcelain > .git/after-worktrees && git show-ref --heads > .git/after-refs && \
+    git status --porcelain --untracked-files=all > .git/after-status && \
+    diff -u .git/before-worktrees .git/after-worktrees && diff -u .git/before-refs .git/after-refs && \
+    diff -u .git/before-status .git/after-status && diff -u .git/before-alpha.json .git/kura/meta/worktrees/alpha.json && \
+    diff -u .git/before-seals.json .git/kura/seals/paths.json
+  assert {
+    exit 0
+    file <"file1.txt"> text_equals "content of file1.txt\n"
+    file <".git/kura/worktrees/alpha/file1.txt"> text_equals "content of file1.txt\n"
+  }
+}
+
+case "Close releases only the target key and permits a same-key reopen" {
+  $ git kura open alpha && git kura open beta && git branch unrelated && git kura open gamma
+  assert { exit 0 }
+
+  $ git kura get gamma
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/gamma"
+  }
+
+  $ git -C .git/kura/worktrees/alpha kura seal claim file1.txt && git -C .git/kura/worktrees/beta kura seal claim file2.txt
+  assert { exit 0 }
+
+  $ git -C .git/kura/worktrees/gamma kura seal claim file5.txt
+  assert {
+    exit 0
+    dir <".git/kura/worktrees/gamma"> exists
+    file <".git/kura/meta/worktrees/gamma.json"> exists
+  }
+
+  $ git worktree list --porcelain && git show-ref --heads
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/gamma\n"
+    stdout contains "branch refs/heads/gamma\n"
+    stdout contains " refs/heads/gamma\n"
+  }
+
+  $ jq -e 'select(.paths["file5.txt"].key == "gamma")' .git/kura/seals/paths.json && \
+    cp .git/kura/meta/worktrees/alpha.json .git/before-alpha.json && cp .git/kura/meta/worktrees/beta.json .git/before-beta.json
+  assert { exit 0 }
+
+  $ git for-each-ref --format='%(objectname) %(refname)' refs/heads/alpha refs/heads/beta refs/heads/main refs/heads/unrelated > .git/before-refs
+  assert { exit 0 }
+
+  $ git kura close gamma
+  assert {
+    exit 0
+    not { dir <".git/kura/worktrees/gamma"> exists }
+    not { file <".git/kura/meta/worktrees/gamma.json"> exists }
+  }
+
+  $ git worktree list --porcelain
+  assert {
+    exit 0
+    not { stdout contains "/.git/kura/worktrees/gamma\n" }
+    not { stdout contains "branch refs/heads/gamma\n" }
+    stdout contains "/.git/kura/worktrees/alpha\n"
+    stdout contains "branch refs/heads/alpha\n"
+    stdout contains "/.git/kura/worktrees/beta\n"
+    stdout contains "branch refs/heads/beta\n"
+    file <".git/kura/worktrees/alpha/file1.txt"> text_equals "content of file1.txt\n"
+    file <".git/kura/worktrees/beta/file2.txt"> text_equals "content of file2.txt\n"
+  }
+
+  $ git show-ref --verify --quiet refs/heads/gamma
+  assert { exit 1 }
+
+  $ git for-each-ref --format='%(objectname) %(refname)' refs/heads/alpha refs/heads/beta refs/heads/main refs/heads/unrelated > .git/after-refs && \
+    diff -u .git/before-refs .git/after-refs && diff -u .git/before-alpha.json .git/kura/meta/worktrees/alpha.json && \
+    diff -u .git/before-beta.json .git/kura/meta/worktrees/beta.json
+  assert { exit 0 }
+
+  $ git kura seal ls
+  assert {
+    exit 0
+    not { stdout contains "file5.txt" }
+  }
+
+  $ jq -e 'select(.paths == {"file1.txt":{"key":"alpha"},"file2.txt":{"key":"beta"}})' .git/kura/seals/paths.json
+  assert { exit 0 }
+
+  $ git kura open gamma
+  assert {
+    exit 0
+    file <".git/kura/worktrees/gamma/file5.txt"> text_equals "content of file5.txt\n"
+  }
+
+  $ git worktree list --porcelain && git show-ref --verify refs/heads/gamma
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/gamma\n"
+    stdout contains "branch refs/heads/gamma\n"
+    stdout contains " refs/heads/gamma\n"
+  }
+
+  $ git -C .git/kura/worktrees/gamma symbolic-ref HEAD
+  assert {
+    exit 0
+    stdout text_equals "refs/heads/gamma\n"
+  }
+
+  $ root=$(pwd -P) && jq -e --arg path "$root/.git/kura/worktrees/gamma" \
+    'select(.baseBranch == "main" and .worktreePath == $path)' .git/kura/meta/worktrees/gamma.json && \
+    jq -e 'select(.paths == {"file1.txt":{"key":"alpha"},"file2.txt":{"key":"beta"}})' .git/kura/seals/paths.json
+  assert { exit 0 }
+}
+
+case "Failed close of a dirty worktree preserves uncommitted changes" {
+  $ git kura open dirty && git -C .git/kura/worktrees/dirty kura seal claim file1.txt
+  assert { exit 0 }
+
+  $ printf 'uncommitted edit\n' >> .git/kura/worktrees/dirty/file1.txt && \
+    printf 'untracked notes\n' > .git/kura/worktrees/dirty/notes.txt && \
+    git rev-parse refs/heads/dirty > .git/old-tip && cp .git/kura/meta/worktrees/dirty.json .git/before-meta && \
+    cp .git/kura/seals/paths.json .git/before-seals
+  assert { exit 0 }
+
+  $ git kura close dirty --json > .git/close.json; rc=$?; cat .git/close.json; exit "$rc"
+  assert {
+    exit 1
+    file <".git/kura/worktrees/dirty/file1.txt"> text_equals "content of file1.txt\nuncommitted edit\n"
+    file <".git/kura/worktrees/dirty/notes.txt"> text_equals "untracked notes\n"
+  }
+
+  $ jq -e 'select(.error.details.phase == "remove-worktree" and (.error.details.partialResult | .removedWorktree == false and .removedBranch == false and .removedMetadata == false and .releasedSealCount == 0))' .git/close.json
+  assert { exit 0 }
+
+  $ git worktree list --porcelain && git rev-parse refs/heads/dirty > .git/new-tip && diff -u .git/old-tip .git/new-tip && \
+    diff -u .git/before-meta .git/kura/meta/worktrees/dirty.json && diff -u .git/before-seals .git/kura/seals/paths.json
+  assert {
+    exit 0
+    stdout contains "/.git/kura/worktrees/dirty\n"
+    stdout contains "branch refs/heads/dirty\n"
+  }
+}
+
+case "Failed branch removal retains the commit, metadata and seals after removing the worktree" {
+  $ git kura open unmerged && git -C .git/kura/worktrees/unmerged kura seal claim file1.txt
+  assert { exit 0 }
+
+  $ printf 'unmerged user data\n' > .git/kura/worktrees/unmerged/new.txt && \
+    git -C .git/kura/worktrees/unmerged add new.txt && git -C .git/kura/worktrees/unmerged commit -qm 'unmerged commit' && \
+    git rev-parse refs/heads/unmerged > .git/old-tip && cp .git/kura/meta/worktrees/unmerged.json .git/before-meta && \
+    cp .git/kura/seals/paths.json .git/before-seals
+  assert { exit 0 }
+
+  $ git kura close unmerged --json > .git/close.json; rc=$?; cat .git/close.json; exit "$rc"
+  assert {
+    exit 1
+    not { dir <".git/kura/worktrees/unmerged"> exists }
+  }
+
+  $ jq -e 'select(.error.details.phase == "remove-branch" and (.error.details.partialResult | .removedWorktree == true and .removedBranch == false and .removedMetadata == false and .releasedSealCount == 0))' .git/close.json
+  assert { exit 0 }
+
+  $ git worktree list --porcelain && git rev-parse refs/heads/unmerged > .git/new-tip && diff -u .git/old-tip .git/new-tip && \
+    diff -u .git/before-meta .git/kura/meta/worktrees/unmerged.json && diff -u .git/before-seals .git/kura/seals/paths.json && \
+    git show refs/heads/unmerged:new.txt
+  assert {
+    exit 0
+    stdout contains "unmerged user data\n"
+    not { stdout contains "/.git/kura/worktrees/unmerged\n" }
+    not { stdout contains "branch refs/heads/unmerged\n" }
+  }
+}
