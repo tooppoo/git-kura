@@ -1,5 +1,6 @@
 [tools]
-"github:tooppoo/reportage" = "0.0.9"
+"github:tooppoo/enozunu" = "0.6.0"
+"github:tooppoo/rellog" = "0.1.4"
 gh = "2.107.0"
 golangci-lint = "2.15.0"
 just = "1.59.0"
