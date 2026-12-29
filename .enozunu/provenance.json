@@ -1,0 +1,1252 @@
+{
+  "version": 2,
+  "manifest_chain": [
+    {
+      "type": "git",
+      "url": "https://github.com/tooppoo/catalog-agent-tools",
+      "selector": {
+        "type": "branch",
+        "value": "main"
+      },
+      "path": "enozunu/base.kdl",
+      "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/tooppoo/catalog-agent-tools",
+      "selector": {
+        "type": "branch",
+        "value": "main"
+      },
+      "path": "enozunu/software.kdl",
+      "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/tooppoo/catalog-agent-tools",
+      "selector": {
+        "type": "branch",
+        "value": "main"
+      },
+      "path": "enozunu/tools/git-kura.kdl",
+      "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/tooppoo/catalog-agent-tools",
+      "selector": {
+        "type": "branch",
+        "value": "main"
+      },
+      "path": "enozunu/tools/reportage.kdl",
+      "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/tooppoo/catalog-agent-tools",
+      "selector": {
+        "type": "branch",
+        "value": "main"
+      },
+      "path": "enozunu/instructions.kdl",
+      "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+    },
+    {
+      "type": "local",
+      "path": "./enozunu.kdl",
+      "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+    }
+  ],
+  "entries": [
+    {
+      "source_name": "grilling",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mattpocock/skills",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "skills/productivity/grilling",
+        "resolved_revision": "558baad362af1352fb24c7998d758ba15ed8d581"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/grilling"
+    },
+    {
+      "source_name": "documentation",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/documentation",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/documentation"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/documentation"
+    },
+    {
+      "source_name": "why",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/why",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/why",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "no-prose",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/no-prose",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/no-prose"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/no-prose"
+    },
+    {
+      "source_name": "cli-design",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/cli-design",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/cli-design"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/cli-design"
+    },
+    {
+      "source_name": "minimality-review",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/minimality-review",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/minimality-review"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/minimality-review"
+    },
+    {
+      "source_name": "property-based-testing",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/property-based-testing",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/property-based-testing"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/property-based-testing"
+    },
+    {
+      "source_name": "no-comments",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/no-comments",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/no-comments"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/no-comments"
+    },
+    {
+      "source_name": "principle-laziness-protocol",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-laziness-protocol",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-laziness-protocol",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-subtract-before-you-add",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-subtract-before-you-add",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-subtract-before-you-add",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-encode-lessons-in-structure",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-encode-lessons-in-structure",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-encode-lessons-in-structure",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-test-behavior-not-implementation",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-test-behavior-not-implementation",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-test-behavior-not-implementation",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-sequence-verifiable-units",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-sequence-verifiable-units",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-sequence-verifiable-units",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-prove-it-works",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-prove-it-works",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-prove-it-works",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-model-the-domain",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-model-the-domain",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-model-the-domain",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "principle-type-system-discipline",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-type-system-discipline",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/principle-type-system-discipline",
+      "overrides": {
+        "file": "SKILL.md",
+        "format": "frontmatter",
+        "operations": [
+          {
+            "key": "disable-model-invocation",
+            "operation": "remove",
+            "expect": {
+              "type": "value",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_name": "git-kura",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/git-kura",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "tools/skills/claude",
+        "resolved_revision": "f0258c3258ba6f79eed6d78fc1ad266445feff79"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/tools/git-kura.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/git-kura"
+    },
+    {
+      "source_name": "reportage",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/reportage",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "ai/skills/reportage",
+        "resolved_revision": "a72044e93f5813d11d1db8ce16759cfba72bdff2"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/tools/reportage.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/reportage"
+    },
+    {
+      "source_name": "code-fix",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "ai/skills/code-fix",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/ai/skills/code-fix"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/code-fix"
+    },
+    {
+      "source_name": "git-kura-docs",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "ai/skills/git-kura-docs",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/ai/skills/git-kura-docs"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/git-kura-docs"
+    },
+    {
+      "source_name": "read-issue",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "ai/skills/read-issue",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/ai/skills/read-issue"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/read-issue"
+    },
+    {
+      "source_name": "rellog",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/rellog",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "skills/rellog",
+        "resolved_revision": "47f837bcdb52b6f77d8f7b688f7a02e7ded0a0ee"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "claude",
+      "target_path": ".claude/skills/rellog"
+    },
+    {
+      "source_name": "claude",
+      "kind": "instruction",
+      "sources": [
+        {
+          "source": {
+            "type": "local",
+            "path": "../instructions/base.md",
+            "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/instructions/base.md"
+          },
+          "declared_in": {
+            "type": "git",
+            "url": "https://github.com/tooppoo/catalog-agent-tools",
+            "selector": {
+              "type": "branch",
+              "value": "main"
+            },
+            "path": "enozunu/instructions.kdl",
+            "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+          }
+        }
+      ],
+      "target_ai": "claude",
+      "target_path": "CLAUDE.md"
+    },
+    {
+      "source_name": "grilling",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mattpocock/skills",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "skills/productivity/grilling",
+        "resolved_revision": "558baad362af1352fb24c7998d758ba15ed8d581"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/grilling"
+    },
+    {
+      "source_name": "documentation",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/documentation",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/documentation"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/documentation"
+    },
+    {
+      "source_name": "why",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/why",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/why"
+    },
+    {
+      "source_name": "no-prose",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/no-prose",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/no-prose"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/base.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/no-prose"
+    },
+    {
+      "source_name": "cli-design",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/cli-design",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/cli-design"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/cli-design"
+    },
+    {
+      "source_name": "minimality-review",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/minimality-review",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/minimality-review"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/minimality-review"
+    },
+    {
+      "source_name": "property-based-testing",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/property-based-testing",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/property-based-testing"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/property-based-testing"
+    },
+    {
+      "source_name": "no-comments",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "../common/skills/no-comments",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/common/skills/no-comments"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/no-comments"
+    },
+    {
+      "source_name": "principle-laziness-protocol",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-laziness-protocol",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-laziness-protocol"
+    },
+    {
+      "source_name": "principle-subtract-before-you-add",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-subtract-before-you-add",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-subtract-before-you-add"
+    },
+    {
+      "source_name": "principle-encode-lessons-in-structure",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-encode-lessons-in-structure",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-encode-lessons-in-structure"
+    },
+    {
+      "source_name": "principle-test-behavior-not-implementation",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-test-behavior-not-implementation",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-test-behavior-not-implementation"
+    },
+    {
+      "source_name": "principle-sequence-verifiable-units",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-sequence-verifiable-units",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-sequence-verifiable-units"
+    },
+    {
+      "source_name": "principle-prove-it-works",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-prove-it-works",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-prove-it-works"
+    },
+    {
+      "source_name": "principle-model-the-domain",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-model-the-domain",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-model-the-domain"
+    },
+    {
+      "source_name": "principle-type-system-discipline",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/cursor/plugins",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "pstack/skills/principle-type-system-discipline",
+        "resolved_revision": "21a2ea88a5d73022a8f8079f6a710399e343113b"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/software.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/principle-type-system-discipline"
+    },
+    {
+      "source_name": "git-kura",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/git-kura",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "tools/skills/claude",
+        "resolved_revision": "f0258c3258ba6f79eed6d78fc1ad266445feff79"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/tools/git-kura.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/git-kura"
+    },
+    {
+      "source_name": "reportage",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/reportage",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "ai/skills/reportage",
+        "resolved_revision": "a72044e93f5813d11d1db8ce16759cfba72bdff2"
+      },
+      "declared_in": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/catalog-agent-tools",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "enozunu/tools/reportage.kdl",
+        "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/reportage"
+    },
+    {
+      "source_name": "code-fix",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "ai/skills/code-fix",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/ai/skills/code-fix"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/code-fix"
+    },
+    {
+      "source_name": "git-kura-docs",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "ai/skills/git-kura-docs",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/ai/skills/git-kura-docs"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/git-kura-docs"
+    },
+    {
+      "source_name": "read-issue",
+      "kind": "skill",
+      "source": {
+        "type": "local",
+        "path": "ai/skills/read-issue",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/ai/skills/read-issue"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/read-issue"
+    },
+    {
+      "source_name": "rellog",
+      "kind": "skill",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tooppoo/rellog",
+        "selector": {
+          "type": "branch",
+          "value": "main"
+        },
+        "path": "skills/rellog",
+        "resolved_revision": "47f837bcdb52b6f77d8f7b688f7a02e7ded0a0ee"
+      },
+      "declared_in": {
+        "type": "local",
+        "path": "./enozunu.kdl",
+        "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/enozunu.kdl"
+      },
+      "target_ai": "codex",
+      "target_path": ".agents/skills/rellog"
+    },
+    {
+      "source_name": "codex",
+      "kind": "instruction",
+      "sources": [
+        {
+          "source": {
+            "type": "local",
+            "path": "../instructions/base.md",
+            "resolved_path": "/home/agent/workspace/repo/.git/kura/worktrees/update-tools/.enozunu/cache/v1/--github-com-tooppoo-catalog-agent-tools-fb8a10ce341a6674/export/instructions/base.md"
+          },
+          "declared_in": {
+            "type": "git",
+            "url": "https://github.com/tooppoo/catalog-agent-tools",
+            "selector": {
+              "type": "branch",
+              "value": "main"
+            },
+            "path": "enozunu/instructions.kdl",
+            "resolved_revision": "b23747d2095624b7d8635b5eca56e3a479bd202b"
+          }
+        }
+      ],
+      "target_ai": "codex",
+      "target_path": "AGENTS.md"
+    }
+  ]
+}

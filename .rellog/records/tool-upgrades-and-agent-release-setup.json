@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "tool-upgrades-and-agent-release-setup",
+  "revision": 1,
+  "intent": "Manage Go and auxiliary CLI tool versions in mise.toml, upgrade reportage E2E scenarios to 0.0.11, manage AI agent skills and instructions with enozunu 0.10.0, and prepare rellog 0.2.0 release record workflows.",
+  "outcome": "Pinned reportage 0.0.11, enozunu 0.10.0, rellog 0.2.0, gh 2.107.0, go 1.27.5, golangci-lint 2.16.0, and just 1.59.0 in mise.toml; updated walkthrough.repor and Justfile for reportage 0.0.11; added enozunu.kdl, enozunu.lock.json, CLAUDE.md, and AGENTS.md; and integrated rellog validation and readiness checks into Justfile, CI, and release workflows.",
+  "evidence": [
+    "just:check",
+    "just:walkthrough",
+    "just:enozunu-check"
+  ]
+}

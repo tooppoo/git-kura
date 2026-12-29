@@ -1,5 +1,5 @@
 ---
-name: documentation
+name: git-kura-docs
 description: Create or update git-kura documentation. Use when writing README or docs content, creating Architecture Decision Records under docs/adr, changing documented behavior, or checking that documentation changes stay consistent with existing git-kura docs and ADRs.
 ---
 
@@ -51,7 +51,7 @@ Before editing, identify the documented behavior or policy being changed.
 Check related files with targeted searches, for example:
 
 ```sh
-rg -n "keyword|command|field|policy" README.md docs .agents .claude
+rg -n "keyword|command|field|policy" README.md docs ai
 ```
 
 When changing a command, output contract, state rule, worktree rule, safety policy, or agent workflow, check the related user docs, ADRs, and skills for contradictions.
@@ -66,7 +66,7 @@ Run focused checks before finishing:
 
 ```sh
 git diff --check
-rg -n ".{121,}" README.md docs .agents .claude
+rg -n ".{121,}" README.md docs ai
 ```
 
 Interpret long-line output carefully: prose should remain on one line, while tables, links, code, and generated examples may legitimately exceed the search threshold.

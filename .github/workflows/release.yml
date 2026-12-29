@@ -22,6 +22,14 @@ jobs:
         with:
           go-version-file: 'go.mod'
 
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
+        with:
+          version: '2026.12.6'
+          install_args: github:tooppoo/rellog
+
+      - name: Check release readiness
+        run: rellog ready "$GITHUB_REF_NAME"
+
       - name: Install Syft
         uses: anchore/sbom-action/download-syft@e22c389904149dbc22b58101806040fa8d37a610 # v0
 
@@ -56,11 +64,15 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Prepare release notes
+        shell: bash
+        run: sed '1{/^## /d;}' ".rellog/release-notes/${GITHUB_REF_NAME}.md" > "${{ runner.temp }}/release-notes.md"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/release-notes.md
           files: ${{ steps.validate-release-assets.outputs.files }}
           fail_on_unmatched_files: true
           overwrite_files: false

@@ -81,7 +81,7 @@ mise install
 mise exec -- just check
 ```
 
-mise reads the Go version from `go.mod` and the GoReleaser version from `.tool-versions`. GitHub CLI, just, and golangci-lint are pinned in `mise.toml`.
+Go, GitHub CLI, just, golangci-lint, reportage, enozunu, and rellog are pinned in `mise.toml`, and mise reads the GoReleaser version from `.tool-versions`.
 
 ## Documentation
 

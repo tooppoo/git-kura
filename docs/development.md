@@ -36,9 +36,9 @@ mise install
 mise exec -- just walkthrough
 ```
 
-The same command works as `just walkthrough` when the tools are already on `PATH`. [`mise.toml`](../mise.toml) pins reportage to 0.0.9, which uses a POSIX shell for case actions and has no native Windows runner. Windows developers can use the Dev Container or WSL.
+The same command works as `just walkthrough` when the tools are already on `PATH`. [`mise.toml`](../mise.toml) pins reportage to 0.0.11, which uses a POSIX shell for case actions and has no native Windows runner. Windows developers can use the Dev Container or WSL.
 
-Reportage writes `result.json` and the referenced action and assertion evidence under `.reportage/runs/<run-id>/`. The recipe prints the artifact path and the case counts. Reportage 0.0.9 can exit successfully after finding zero cases, so the recipe checks the structured summary and fails if no cases with actions and assertions ran. The CI walkthrough job retains the run artifacts for seven days, including on assertion failure. The cases use synthetic files and Git identities, and CI uploads only the runner artifacts.
+Reportage writes `result.json` and the referenced action and assertion evidence under `.reportage/runs/<run-id>/`. The recipe prints the artifact path and the case counts, passes `--fail-on-no-cases` so an empty selection fails, checks the structured summary, and runs `reportage evidence verify` against the generated evidence bundle. The CI walkthrough job retains the run artifacts for seven days, including on assertion failure. The cases use synthetic files and Git identities, and CI uploads only the runner artifacts.
 
 ### Coverage of the former shell walkthrough
 
@@ -52,3 +52,26 @@ Reportage writes `result.json` and the referenced action and assertion evidence 
 | 9. Open gamma, close it, and release its seal | **Close releases only the target key and permits a same-key reopen** checks gamma's open, lookup, claim, and pre-close state, then verifies successful close, removal of its directory, metadata, Git registration and ref, and release of its seal in both the CLI listing and the store. It also verifies that alpha, beta, and unrelated refs survive and that gamma can reopen without reviving its old seal. |
 
 The additional cases verify [dry-run purity](commands.md#git-kura-open-key) and [two close failure stages](commands.md#git-kura-close-key). They compare independent observations before and after each operation, including preservation of uncommitted edits and of the original commit when branch removal fails after worktree removal.
+
+## Agent configuration with enozunu
+
+[`enozunu.kdl`](../enozunu.kdl) declares shared and project-local AI agent skills and root instruction files (`CLAUDE.md` and `AGENTS.md`), pinned by [`enozunu.lock.json`](../enozunu.lock.json) using enozunu 0.10.0.
+
+```sh
+just enozunu-validate
+just enozunu-summon
+just enozunu-check
+```
+
+Edit `enozunu.kdl` or files under `ai/skills/`, then run `just enozunu-summon` to regenerate `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `enozunu.lock.json`, and `.enozunu/provenance.json`. Commit `enozunu.kdl`, `enozunu.lock.json`, `.enozunu/provenance.json`, `CLAUDE.md`, and `AGENTS.md`; `.agents/`, `.claude/`, and `.codex/` are ignored by Git.
+
+## Change records with rellog
+
+Release change records are stored under `.rellog/records/` and validated with rellog 0.2.0.
+
+```sh
+just rellog-validate
+just release-ready v0.3.0
+```
+
+`just check` validates the record store with `rellog record validate`. Before tagging a release, prepare release notes and the release manifest with `rellog prepare` and confirm `rellog ready <tag>` passes.

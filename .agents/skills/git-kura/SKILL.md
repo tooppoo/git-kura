@@ -1,1 +1,0 @@
-../../../tools/skills/codex/SKILL.md

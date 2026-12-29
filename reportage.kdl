@@ -3,6 +3,10 @@ reportage {
     version 1
   }
 
+  coverage {
+    collect #false
+  }
+
   tests {
     path "scripts/test/walkthrough/*.repor"
   }
