@@ -46,8 +46,10 @@ Thumbs.db
 *.swp
 *.swo
 
-# Local agent state (skills under .claude/ are tracked; per-workspace memory is not)
-.claude/projects/
+# Generated target AI-native configuration (managed by enozunu)
+.agents/
+.claude/
+.codex/
 
 # Temporary files
 tmp/

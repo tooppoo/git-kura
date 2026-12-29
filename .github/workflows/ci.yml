@@ -36,7 +36,7 @@ jobs:
 
       - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
         with:
-          version: v2.15.0
+          version: v2.16.0
 
   walkthrough:
     runs-on: ubuntu-latest
@@ -63,3 +63,21 @@ jobs:
           path: .reportage/runs/
           include-hidden-files: true
           retention-days: 7
+
+  tooling-checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
+        with:
+          version: '2026.12.6'
+          install_args: just github:tooppoo/enozunu github:tooppoo/rellog
+
+      - run: just enozunu-check
+      - run: just rellog-validate

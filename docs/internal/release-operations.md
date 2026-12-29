@@ -4,7 +4,7 @@ This document describes the maintainer-facing release workflow, which is trigger
 
 ## Release workflow
 
-Create the release tag from the intended, reviewed commit and push it without rewriting an existing tag. The tag workflow runs `just ci`, saves licenses, builds the release assets with GoReleaser (`release --skip=publish`), validates the complete 16-file asset set, and uploads only the validated paths via `softprops/action-gh-release`. It then queries the published release and verifies that every expected asset is uploaded and nonempty, with no unexpected assets.
+Create the release tag from the intended, reviewed commit after preparing the release with `rellog prepare <tag> --notes <file> --run` and verifying `rellog ready <tag>`. Push the tag without rewriting an existing tag. The tag workflow verifies release readiness with `rellog ready`, runs `just ci`, saves licenses, builds the release assets with GoReleaser (`release --skip=publish`), validates the complete 16-file asset set, and uploads the prepared `.rellog/release-notes/<tag>.md` body and validated assets via `softprops/action-gh-release`. It then queries the published release and verifies that every expected asset is uploaded and nonempty, with no unexpected assets.
 
 For details of the required files, see [Release Assets](release-assets.md). To validate generated local files without publishing, run:
 

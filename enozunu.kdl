@@ -1,0 +1,85 @@
+enozunu config-version=1 {
+  extends {
+    git {
+      url "https://github.com/tooppoo/catalog-agent-tools"
+      branch "main"
+      path "enozunu/base.kdl"
+    }
+    git {
+      url "https://github.com/tooppoo/catalog-agent-tools"
+      branch "main"
+      path "enozunu/software.kdl"
+    }
+    git {
+      url "https://github.com/tooppoo/catalog-agent-tools"
+      branch "main"
+      path "enozunu/tools/git-kura.kdl"
+    }
+    git {
+      url "https://github.com/tooppoo/catalog-agent-tools"
+      branch "main"
+      path "enozunu/tools/reportage.kdl"
+    }
+    git {
+      url "https://github.com/tooppoo/catalog-agent-tools"
+      branch "main"
+      path "enozunu/instructions.kdl"
+    }
+  }
+
+  provider {
+    skills {
+      skill "code-fix" {
+        local {
+          path "ai/skills/code-fix"
+        }
+      }
+
+      skill "git-kura-docs" {
+        local {
+          path "ai/skills/git-kura-docs"
+        }
+      }
+
+      skill "read-issue" {
+        local {
+          path "ai/skills/read-issue"
+        }
+      }
+
+      skill "rellog" {
+        git {
+          url "https://github.com/tooppoo/rellog"
+          branch "main"
+          path "skills/rellog"
+        }
+      }
+    }
+  }
+
+  consumer {
+    claude {
+      use-skills "code-fix" {
+        when "modifying Go implementation code, Go tests, build configuration, schemas, fixtures, generated code configuration, or coverage-related configuration"
+      }
+
+      use-skills "git-kura-docs" {
+        when "writing README or docs content, creating Architecture Decision Records under docs/adr, changing documented behavior, or checking git-kura documentation consistency"
+      }
+
+      use-skills "read-issue" {
+        when "reading, reviewing, implementing, or summarizing a GitHub Issue"
+      }
+
+      use-skills "rellog" {
+        when "completing a change whose intent or outcome should be preserved for future releases"
+        when "reviewing, revising, or tracing existing change records"
+        when "selecting changes for a release, drafting or reviewing release notes, or preparing, amending, or checking the readiness of a release"
+      }
+    }
+
+    codex {
+      use-same-skills "claude"
+    }
+  }
+}
