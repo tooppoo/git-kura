@@ -41,12 +41,6 @@ enozunu config-version=1 {
         }
       }
 
-      skill "read-issue" {
-        local {
-          path "ai/skills/read-issue"
-        }
-      }
-
       skill "rellog" {
         git {
           url "https://github.com/tooppoo/rellog"
@@ -65,10 +59,6 @@ enozunu config-version=1 {
 
       use-skills "git-kura-docs" {
         when "writing README or docs content, creating Architecture Decision Records under docs/adr, changing documented behavior, or checking git-kura documentation consistency"
-      }
-
-      use-skills "read-issue" {
-        when "reading, reviewing, implementing, or summarizing a GitHub Issue"
       }
 
       use-skills "rellog" {
