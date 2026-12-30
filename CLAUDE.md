@@ -61,7 +61,6 @@ When creating a Pull Request, please illustrate the dependencies between the mod
 - When designing, implementing, reviewing, or diagnosing reportage scenarios and evidence, always use the `reportage` skill.
 - When modifying Go implementation code, Go tests, build configuration, schemas, fixtures, generated code configuration, or coverage-related configuration, always use the `code-fix` skill.
 - When writing README or docs content, creating Architecture Decision Records under docs/adr, changing documented behavior, or checking git-kura documentation consistency, always use the `git-kura-docs` skill.
-- When reading, reviewing, implementing, or summarizing a GitHub Issue, always use the `read-issue` skill.
 - When completing a change whose intent or outcome should be preserved for future releases, always use the `rellog` skill.
 - When reviewing, revising, or tracing existing change records, always use the `rellog` skill.
 - When selecting changes for a release, drafting or reviewing release notes, or preparing, amending, or checking the readiness of a release, always use the `rellog` skill.
