@@ -28,13 +28,13 @@ jobs:
       - name: Test release asset validation
         run: bash scripts/test/test-release-assets.sh
 
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           files: ./coverage.out
           fail_ci_if_error: true
           use_oidc: true
 
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
+      - uses: golangci/golangci-lint-action@cc093231b8ee9ab1ca0dcfd8cd421bed99bc4d2d # v10
         with:
           version: v2.16.0
 
@@ -48,9 +48,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5
         with:
-          version: '2026.12.6'
+          version: '2026.12.19'
           install_args: go just github:tooppoo/reportage
 
       - run: just walkthrough
@@ -74,9 +74,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5
         with:
-          version: '2026.12.6'
+          version: '2026.12.19'
           install_args: just github:tooppoo/enozunu github:tooppoo/rellog
 
       - run: just enozunu-check
