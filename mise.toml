@@ -2,10 +2,10 @@
 "github:tooppoo/reportage" = "0.0.11"
 "github:tooppoo/enozunu" = "0.10.0"
 "github:tooppoo/rellog" = "0.2.0"
-gh = "2.107.0"
+gh = "2.108.0"
 go = "1.27.5"
 golangci-lint = "2.16.0"
-just = "1.59.0"
+just = "1.60.0"
 
 [settings]
 idiomatic_version_file_enable_tools = ["go"]
